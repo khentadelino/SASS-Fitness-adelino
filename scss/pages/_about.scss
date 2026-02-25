@@ -41,6 +41,38 @@
     align-items: center;
     gap: 1rem;
   }
+
+  @include mediaQuery(520px) {
+    &__top {
+      display: flex;
+      flex-direction: column;
+
+      h1 {
+        line-height: 3rem;
+        font-size: 2rem;
+        margin-top: 1rem;
+      }
+
+      &--right {
+        max-width: 100%;
+      }
+    }
+    &__bottom {
+      grid-template-areas:
+        "a"
+        "b"
+        "c";
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 2rem;
+
+      &--a,
+      &--b,
+      &--c {
+        margin-top: 0;
+      }
+    }
+  }
 }
 
 .aboutValues {
@@ -60,9 +92,26 @@
   &__cards {
     @include gridFixed(2, 1rem);
   }
+
+  @include mediaQuery(520px) {
+    &__wrapper {
+      padding: 0;
+    }
+
+    &__cards {
+      @include gridFixed(1, 1rem);
+    }
+  }
 }
 
 .aboutLocation {
   @include centerAll;
   padding: 4rem 0;
+  @include mediaQuery(520px) {
+    &__map {
+      iframe {
+        width: 100%;
+      }
+    }
+  }
 }
